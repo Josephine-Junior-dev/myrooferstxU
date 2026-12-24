@@ -1,4 +1,4 @@
-# MyRoofersTX — AI Roofing Feature Demonstration
+# Roofing AI — Independent Feature Demonstration
 
 An independent concept project with three optional homeowner-facing website upgrades. It does not replace or connect to MyRoofersTX's private database or systems.
 
@@ -16,7 +16,7 @@ An independent concept project with three optional homeowner-facing website upgr
 - Text and photo reasoning model default: `gpt-6-luna`.
 - Roof photo editing model: `gpt-image-2.6-sunburst`.
 - The OpenAI API key is read only from a server environment variable. It is never placed in browser code or committed to GitHub.
-- Uploaded photos are sent from the browser to the serverless function and then to the AI provider for processing. This project does not save photos to a database or send leads to MyRoofersTX.
+- Uploaded photos are sent from the browser to the serverless function and then to the AI provider for processing. This project has no database, CRM, login, user accounts, cookies, browser storage, or company-system connection. It does not intentionally retain uploaded photos or send leads to MyRoofersTX. Photos are transmitted to the configured AI provider for processing. Vercel and the AI provider may process limited operational/security logs under their own policies; this is not a zero-retention guarantee.
 
 ## Required setup to activate live AI
 
@@ -35,7 +35,7 @@ An independent concept project with three optional homeowner-facing website upgr
    - `/api/assess`
    - `/api/remodel`
 
-The image editing model may require API organization verification and billing access. OpenAI API usage is billed separately from a ChatGPT subscription. Image edits can cost materially more than text chat; set provider usage limits and monitor usage before sharing a public link.
+The image editing model may require API organization verification and billing access. The visualizer sends the original photo and a second marked guide image to the image-editing API; the model uses both as visual references, so the boundary is guidance rather than a guaranteed pixel mask. OpenAI API usage is billed separately from a ChatGPT subscription. Image edits can cost materially more than text chat; set provider usage limits and monitor usage before sharing a public link.
 
 ## API endpoints
 
@@ -51,7 +51,10 @@ The browser downsizes photos before upload. Server-side endpoints validate input
 - Photo assessment can only describe visible image clues. It cannot confirm hidden damage, structural safety, cause, insurance coverage or repair costs. It must not replace an in-person inspection.
 - The assistant provides general information, not legal, insurance, engineering or emergency advice.
 - This is an early demonstration backend. Before a public production launch, add persistent rate limiting/abuse protection, monitoring, privacy notice and consent, image retention/deletion policy, model/provider cost controls, company-approved content, human handoff and security review.
-- No company database, CRM, email, SMS, booking or lead-delivery integration is included.
+- No database, CRM, customer records, browser storage, cookies, email, SMS, booking or lead-delivery integration is included.
+- API responses are marked no-store. Serverless functions do not write photos, chat transcripts or reports to a database or filesystem.
+- No persistent rate limiter is included because that would require shared state; add an edge/WAF provider-level abuse control before public launch.
+- Hosting and AI providers can still process operational logs. Do not promise zero retention; review their current data controls and terms before handling real homeowner data.
 - Obtain MyRoofersTX's written permission and brand/content approval before integrating or presenting it as an official company service.
 
 This is an independent concept demonstration and does not imply affiliation with or endorsement by MyRoofersTX.
