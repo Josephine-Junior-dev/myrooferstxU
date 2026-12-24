@@ -58,3 +58,55 @@ The browser downsizes photos before upload. Server-side endpoints validate input
 - Obtain MyRoofersTX's written permission and brand/content approval before integrating or presenting it as an official company service.
 
 This is an independent concept demonstration and does not imply affiliation with or endorsement by MyRoofersTX.
+
+
+# Roofing AI — Website Integration Kit
+
+This project is an independent, embeddable set of optional roofing website tools:
+- AI Roofing Assistant
+- Virtual Roof Remodeler
+- Preliminary Roof Photo Assessment
+
+## Brand styling
+
+The demonstration uses a restrained dark charcoal/navy base with a warm orange accent, chosen to sit naturally alongside the public MyRoofersTX website. The integration widget supports custom colours so the website owner can approve the final exact brand values.
+
+## Add the widget to a website
+
+After deploying this repository to Vercel, add the following snippet just before the closing `</body>` tag on the customer's website. Replace the app URL with the real Vercel production domain:
+
+```html
+<script
+  src="https://YOUR-ROOFING-AI-DOMAIN.vercel.app/embed.js"
+  data-app-url="https://YOUR-ROOFING-AI-DOMAIN.vercel.app"
+  data-label="Roofing AI"
+  data-accent="#e56f2e"
+  data-navy="#172f3b"
+  defer
+></script>
+```
+
+The script adds a floating button. When a visitor opens it, the full Roofing AI experience loads in a responsive modal. It runs in an isolated iframe and Shadow DOM so its styles do not overwrite the customer's website. The customer can change the button label and colours using the data attributes.
+
+### Integration options
+
+- **Floating widget:** use the snippet above to provide all three tools in one modal.
+- **Dedicated page:** link a normal website button to the deployed Roofing AI URL.
+- **Page placement:** the customer can place the tools on a dedicated page using an iframe:
+  `<iframe src="https://YOUR-ROOFING-AI-DOMAIN.vercel.app/" title="Roofing AI" loading="lazy" style="width:100%;min-height:900px;border:0"></iframe>`
+
+## Important deployment requirements
+
+- Deploy on Vercel; GitHub Pages does not execute the `/api` functions.
+- Configure the required private AI provider key as a Vercel environment variable before expecting live AI responses.
+- Do not put API keys in this script, in HTML, or in GitHub.
+- The host website must permit the widget script and iframe under its Content Security Policy. The host's web developer may need to allow the Vercel domain in `script-src` and `frame-src`.
+- The widget does not read the host website's forms, customer records, cookies or database. It does not automatically send leads to the roofing company.
+- Obtain written permission before adding it to any third-party website or using company logos, approved copy or customer data.
+- AI outputs are preliminary guidance and visual concepts, not professional inspections, repair quotes, or guarantees.
+
+## Privacy and cost controls
+
+The current demo does not save chat transcripts, photos or assessment reports in a database. Uploaded images are sent to the configured AI provider for processing. Hosting and AI providers may process operational/security logs under their own policies. Before public launch, configure provider spending limits and abuse protection, publish a privacy notice, and agree an image retention and consent policy with the website owner.
+
+This is an independent concept demonstration. It is not an official MyRoofersTX service and does not imply affiliation or endorsement.
