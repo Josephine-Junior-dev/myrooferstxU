@@ -1,5 +1,5 @@
 const MODEL=process.env.OPENAI_VISION_MODEL||"gpt-6-luna";
-function send(res,status,obj){res.status(status).json(obj)}
+function send(res,status,obj){res.setHeader("Cache-Control","no-store, max-age=0");res.setHeader("Pragma","no-cache");res.setHeader("X-Content-Type-Options","nosniff");res.status(status).json(obj)}
 function extractText(d){if(d.output_text)return d.output_text;const a=[];(d.output||[]).forEach(x=>(x.content||[]).forEach(c=>{if(c.type==="output_text"&&c.text)a.push(c.text)}));return a.join("\n").trim()}
 module.exports=async function handler(req,res){
  if(req.method!=="POST")return send(res,405,{error:"Method not allowed"});
