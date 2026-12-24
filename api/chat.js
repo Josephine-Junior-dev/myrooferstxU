@@ -1,5 +1,5 @@
 const MODEL = process.env.OPENAI_TEXT_MODEL || "gpt-6-luna";
-function send(res,status,obj){res.status(status).json(obj)}
+function send(res,status,obj){res.setHeader("Cache-Control","no-store, max-age=0");res.setHeader("Pragma","no-cache");res.setHeader("X-Content-Type-Options","nosniff");res.status(status).json(obj)}
 function extractText(data){
   if(data.output_text)return data.output_text;
   const out=[];(data.output||[]).forEach(item=>(item.content||[]).forEach(c=>{if(c.type==="output_text"&&c.text)out.push(c.text)}));
