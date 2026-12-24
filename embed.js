@@ -8,8 +8,8 @@
   var script = document.currentScript;
   var appUrl = (script && script.getAttribute("data-app-url")) || "";
   var label = (script && script.getAttribute("data-label")) || "Roofing AI";
-  var accent = (script && script.getAttribute("data-accent")) || "#e56f2e";
-  var navy = (script && script.getAttribute("data-navy")) || "#172f3b";
+  var accent = (script && script.getAttribute("data-accent")) || "#0754b8";
+  var navy = (script && script.getAttribute("data-navy")) || "#101114";
   if (!appUrl || !/^https:\/\//i.test(appUrl)) {
     console.error("Roofing AI: set data-app-url to your deployed HTTPS app URL.");
     return;
