@@ -81,8 +81,8 @@ After deploying this repository to Vercel, add the following snippet just before
   src="https://YOUR-ROOFING-AI-DOMAIN.vercel.app/embed.js"
   data-app-url="https://YOUR-ROOFING-AI-DOMAIN.vercel.app"
   data-label="Roofing AI"
-  data-accent="#e56f2e"
-  data-navy="#172f3b"
+  data-accent="#0754b8"
+  data-navy="#101114"
   defer
 ></script>
 ```
