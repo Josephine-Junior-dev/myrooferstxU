@@ -12,13 +12,14 @@ An independent concept project with three optional homeowner-facing website upgr
 
 - Frontend: static HTML/CSS/JavaScript.
 - Backend: Vercel Node.js serverless functions in `/api`.
-- AI provider: OpenAI API.
-- Text and photo reasoning model default: `gpt-6-luna`.
-- Roof photo editing model: `gpt-image-2.6-sunburst`.
-- The OpenAI API key is read only from a server environment variable. It is never placed in browser code or committed to GitHub.
+- AI provider: Groq API for text chat and supported vision analysis; a separate image-editing provider is required for photorealistic roof remodelling.
+- Text model default: `llama-3.3-70b-versatile`.
+- Vision model default: `meta-llama/llama-4-scout-17b-16e-instruct`.
+- Photorealistic image editing is a separate capability and is not provided by the Groq text/vision endpoints.
+- The Groq API key is read only from the private `GROQ_API_KEY` server environment variable. It is never placed in browser code or committed to GitHub.
 - Uploaded photos are sent from the browser to the serverless function and then to the AI provider for processing. This project has no database, CRM, login, user accounts, cookies, browser storage, or company-system connection. It does not intentionally retain uploaded photos or send leads to MyRoofersTX. Photos are transmitted to the configured AI provider for processing. Vercel and the AI provider may process limited operational/security logs under their own policies; this is not a zero-retention guarantee.
 
-## Required setup to activate live AI
+## Required setup to activate Groq text and vision AI
 
 **GitHub Pages can host the static page, but it cannot run these `/api` functions. Deploy this repository to Vercel to activate AI.**
 
@@ -28,14 +29,14 @@ An independent concept project with three optional homeowner-facing website upgr
    - Name: `OPENAI_API_KEY`
    - Value: your OpenAI API key from the OpenAI developer platform.
    - Apply to Preview and Production as appropriate.
-4. Optionally add `OPENAI_TEXT_MODEL=gpt-6-luna` and `OPENAI_VISION_MODEL=gpt-6-luna` if you want to explicitly set the reasoning model.
+4. Optionally set `GROQ_TEXT_MODEL` and `GROQ_VISION_MODEL` to supported models available in your Groq account.
 5. Redeploy after adding environment variables.
 6. Test all three functions on the Vercel domain:
    - `/api/chat`
    - `/api/assess`
    - `/api/remodel`
 
-The image editing model may require API organization verification and billing access. The visualizer sends the original photo and a second marked guide image to the image-editing API; the model uses both as visual references, so the boundary is guidance rather than a guaranteed pixel mask. OpenAI API usage is billed separately from a ChatGPT subscription. Image edits can cost materially more than text chat; set provider usage limits and monitor usage before sharing a public link.
+Important: Groq can power the roofing chat and supported photo understanding, but it does not create or edit photorealistic images. The roof visualizer's image-generation step therefore still needs a separate image-editing provider and private key. The existing `/api/remodel` endpoint is not activated by `GROQ_API_KEY`. Do not present AI roof replacement previews as live until that separate provider is connected and tested.
 
 ## API endpoints
 
