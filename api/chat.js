@@ -1,4 +1,4 @@
-const MODEL=process.env.GROQ_TEXT_MODEL||"llama-3.3-70b-versatile";
+const MODEL=process.env.GROQ_TEXT_MODEL||"openai/gpt-oss-120b";
 function send(res,status,obj){res.setHeader("Cache-Control","no-store, max-age=0");res.setHeader("Pragma","no-cache");res.setHeader("X-Content-Type-Options","nosniff");res.status(status).json(obj)}
 module.exports=async function handler(req,res){
  if(req.method!=="POST")return send(res,405,{error:"Method not allowed"});
