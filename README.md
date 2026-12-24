@@ -1,25 +1,29 @@
-# MyRoofersTX — UpgradeAI concept demonstration
+# MyRoofersTX — Three Roofing Feature Demonstrations
 
-An independent concept website showing how AI-assisted customer tools could complement the public MyRoofersTX roofing website.
+An independent concept project demonstrating three optional homeowner-facing features that could complement the public MyRoofersTX website.
 
-## Preview
-Deploy this repository with GitHub Pages (Settings → Pages → Deploy from a branch → main / root), or use any static hosting provider.
+## The three pitches
 
-## Included in this prototype
-- Responsive, roofing-focused homepage using a navy / blue / warm gold palette inspired by the public brand presentation.
-- Residential, commercial/industrial, multifamily, repair, storm and replacement service sections.
-- Rule-based AI-support demo for common roofing questions.
-- Roof photo upload and preview with a local photo-summary workflow. This does **not** perform AI image diagnosis.
-- Inspection request form with local browser storage.
-- Illustrative customer project tracker.
-- Mobile-responsive layout.
+1. **Virtual Roof Remodeler** — upload a home photo, manually mark the roof outline, and preview colour/material treatments inside that selected area.
+2. **Roofing Assistant** — guided answers to common homeowner questions, with clear handoff to the official company website.
+3. **Roof Photo Assessment concept** — create a printable preliminary concern brief from a homeowner's photo selection and self-reported observations.
 
-## Important limitations
-This is an independent, unauthorised demonstration. It is not the official MyRoofersTX website and does not imply affiliation or endorsement. Do not represent it as a live customer deployment.
+## Demo
 
-The forms only save data in the visitor's browser. The assistant uses predefined responses, not a connected language model. No customer information is transmitted to MyRoofersTX. The tracker is illustrative only. There is no authentication, database, email/SMS delivery, calendar integration, image-analysis model, or live project-management backend.
+Repository: https://github.com/Josephine-Junior-dev/myrooferstxU
 
-Before a real deployment, obtain written permission and brand/content approval from MyRoofersTX, agree on privacy and data handling, then connect a secure backend, company-approved AI provider, email/SMS service and scheduling workflow. Do not collect real customer data in this prototype.
+Expected GitHub Pages address: https://josephine-junior-dev.github.io/myrooferstxU/
 
-## Source research
-The original public website was reviewed for its service categories and positioning: https://www.myrooferstx.com/
+The site is a static, mobile-responsive prototype. It does not connect to MyRoofersTX systems or transmit uploaded photographs, messages or form data.
+
+## Important capability and safety disclosures
+
+- The visualizer uses a user-drawn polygon and a colour/material overlay. It does not automatically segment the roof and is not a photorealistic AI renovation.
+- The assistant uses predefined local guidance responses. It is not connected to a live AI model.
+- The photo report records the homeowner's selected concern and details. It does not diagnose or AI-analyse the image, and it is not a professional inspection.
+- The map, CRM, lead delivery, customer database, email/SMS and appointment systems are not integrated.
+- No customer data is sent to MyRoofersTX by this demo.
+
+Before any commercial deployment, obtain MyRoofersTX's written approval, brand/content approval, and agreement on privacy, hosting, AI provider, security and integrations. A production AI photo assessment requires a validated vision model, secure processing, clear limitations and professional review.
+
+This is an independent, unauthorised concept demonstration. It does not imply affiliation with or endorsement by MyRoofersTX.
