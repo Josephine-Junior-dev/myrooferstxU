@@ -13,8 +13,8 @@ An independent concept project with three optional homeowner-facing website upgr
 - Frontend: static HTML/CSS/JavaScript.
 - Backend: Vercel Node.js serverless functions in `/api`.
 - AI provider: Groq API for text chat and supported vision analysis; a separate image-editing provider is required for photorealistic roof remodelling.
-- Text model default: `llama-3.3-70b-versatile`.
-- Vision model default: `meta-llama/llama-4-scout-17b-16e-instruct`.
+- Text model default: `openai/gpt-oss-120b`.
+- Vision model default: `qwen/qwen3.8-27b`.
 - Photorealistic image editing is a separate capability and is not provided by the Groq text/vision endpoints.
 - The Groq API key is read only from the private `GROQ_API_KEY` server environment variable. It is never placed in browser code or committed to GitHub.
 - Uploaded photos are sent from the browser to the serverless function and then to the AI provider for processing. This project has no database, CRM, login, user accounts, cookies, browser storage, or company-system connection. It does not intentionally retain uploaded photos or send leads to MyRoofersTX. Photos are transmitted to the configured AI provider for processing. Vercel and the AI provider may process limited operational/security logs under their own policies; this is not a zero-retention guarantee.
