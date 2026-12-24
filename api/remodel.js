@@ -26,10 +26,10 @@ module.exports=async function handler(req,res){
  if(!materialText||!colourText)return send(res,400,{error:"Choose a valid roofing material and colour."});
  const prompt="Edit this exact real estate photograph into a highly photorealistic roofing renovation preview. The homeowner has marked the roof area with a translucent red overlay and red boundary. Replace ONLY the roof surface inside that marked boundary with "+colourText+" "+materialText+". Remove all red markup completely. Keep the house architecture, roof geometry, ridgelines, slopes, chimneys, gutters, fascia, windows, walls, landscaping, trees, sky, shadows, camera angle, perspective, framing and every other object unchanged. Preserve the exact original building and scene. Make the new roof physically plausible, with realistic material texture, natural lighting, accurate perspective and consistent shadows. Do not redesign or enlarge the house. Do not add text, logos, people, or extra structures. If the marked area is ambiguous, make the smallest conservative roof-only change.";
  try{
-  const upstream=await fetch("https://api.replicate.com/v1/predictions",{
+  const upstream=await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-kontext-pro/predictions",{
    method:"POST",
    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"wait=60"},
-   body:JSON.stringify({version:"black-forest-labs/flux-kontext-pro",input:{prompt,input_image:image,aspect_ratio:"match_input_image",output_format:"jpg",safety_tolerance:2,prompt_upsampling:false}})
+   body:JSON.stringify({input:{prompt,input_image:image,aspect_ratio:"match_input_image",output_format:"jpg",safety_tolerance:2,prompt_upsampling:false}})
   });
   const data=await upstream.json().catch(()=>({}));
   if(!upstream.ok)return send(res,upstream.status===429?429:502,{error:data.detail||data.error||"The image editing provider could not process this photo. Please try again."});
