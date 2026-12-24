@@ -5,7 +5,7 @@ module.exports=async function handler(req,res){
  if(typeof image!=="string"||!/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(image))return send(res,400,{error:"Upload a JPG, PNG or WEBP roof photograph."});
  if(image.length>10500000)return send(res,413,{error:"Photo is too large. Please use an image under approximately 7 MB."});
  const url=process.env.SUPABASE_URL||"https://ptluwoeogfkqavhspdjj.supabase.co";
- const key=process.env.SUPABASE_ANON_KEY;
+ const key=process.env.SUPABASE_ANON_KEY || req.body?.supabaseAnonKey;
  if(!key)return send(res,503,{error:"Supabase connection is not configured. Add SUPABASE_ANON_KEY to this Vercel project and redeploy."});
  try{
   const r=await fetch(url+"/functions/v1/roofing-ai",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({action:"assess",image,concern,whenSeen,details})});
