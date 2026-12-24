@@ -19,24 +19,23 @@ An independent concept project with three optional homeowner-facing website upgr
 - The Groq API key is read only from the private `GROQ_API_KEY` server environment variable. It is never placed in browser code or committed to GitHub.
 - Uploaded photos are sent from the browser to the serverless function and then to the AI provider for processing. This project has no database, CRM, login, user accounts, cookies, browser storage, or company-system connection. It does not intentionally retain uploaded photos or send leads to MyRoofersTX. Photos are transmitted to the configured AI provider for processing. Vercel and the AI provider may process limited operational/security logs under their own policies; this is not a zero-retention guarantee.
 
-## Required setup to activate Groq text and vision AI
+## Required setup — reuse the existing Garage Supabase project
 
-**GitHub Pages can host the static page, but it cannot run these `/api` functions. Deploy this repository to Vercel to activate AI.**
+The text assistant and roof-photo assessment are routed through the existing Garage Supabase project (project ref: `ptluwoeogfkqavhspdjj`). The Groq secret stays in Supabase Edge Function Secrets; it is not copied into Vercel, the browser or GitHub.
 
-1. Sign in to Vercel and import `Josephine-Junior-dev/myrooferstxU`.
-2. Keep the project root as the repository root. Vercel detects the `api/*.js` serverless functions.
-3. In Vercel Project → Settings → Environment Variables, add:
-   - Name: `OPENAI_API_KEY`
-   - Value: your OpenAI API key from the OpenAI developer platform.
-   - Apply to Preview and Production as appropriate.
-4. Optionally set `GROQ_TEXT_MODEL` and `GROQ_VISION_MODEL` to supported models available in your Groq account.
-5. Redeploy after adding environment variables.
-6. Test all three functions on the Vercel domain:
-   - `/api/chat`
-   - `/api/assess`
-   - `/api/remodel`
+1. In the Garage Supabase project, deploy the Edge Function source at `supabase/functions/roofing-ai/index.ts` from the `Josephine-Junior-dev/garage-operations` repository. Function name: `roofing-ai`.
+2. Confirm the existing Edge Function secret `GROQ_API_KEY` is present in that Garage project. Do not paste the secret into GitHub or Vercel.
+3. In the Vercel project for this Roofing AI repository, add these environment variables:
+   - `SUPABASE_URL` = `https://ptluwoeogfkqavhspdjj.supabase.co`
+   - `SUPABASE_ANON_KEY` = the Garage project's public publishable/anon key.
+4. Redeploy the Vercel project after setting the variables.
+5. Test `/api/chat` and `/api/assess` from the Roofing AI website.
 
-Important: Groq can power the roofing chat and supported photo understanding, but it does not create or edit photorealistic images. The roof visualizer's image-generation step therefore still needs a separate image-editing provider and private key. The existing `/api/remodel` endpoint is not activated by `GROQ_API_KEY`. Do not present AI roof replacement previews as live until that separate provider is connected and tested.
+The public Supabase key is intended for client/API identification and is not a secret. The Groq key remains server-side in Supabase. This setup reuses the existing Garage project and creates no new Supabase project or database tables.
+
+GitHub Pages can host the static page, but it cannot run the `/api` functions. Deploy this repository to Vercel to activate the backend.
+
+Photorealistic roof image editing still needs a separate image-editing provider and private key. Groq chat/vision does not generate edited roof images. Do not present AI roof replacement previews as live until that provider is connected and tested.
 
 ## API endpoints
 
