@@ -4,7 +4,7 @@ module.exports=async function handler(req,res){
  const message=String(req.body?.message||"").trim();
  if(!message||message.length>1800)return send(res,400,{error:"Enter a question of up to 1,800 characters."});
  const url=process.env.SUPABASE_URL||"https://ptluwoeogfkqavhspdjj.supabase.co";
- const key=process.env.SUPABASE_ANON_KEY;
+ const key=process.env.SUPABASE_ANON_KEY || req.body?.supabaseAnonKey;
  if(!key)return send(res,503,{error:"Supabase connection is not configured. Add SUPABASE_ANON_KEY to this Vercel project and redeploy."});
  try{
   const r=await fetch(url+"/functions/v1/roofing-ai",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({action:"chat",message})});
