@@ -3,7 +3,7 @@ module.exports=async function handler(req,res){
  if(req.method!=="POST")return send(res,405,{error:"Method not allowed"});
  const {image,concern,whenSeen,details}=req.body||{};
  if(typeof image!=="string"||!/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(image))return send(res,400,{error:"Upload a JPG, PNG or WEBP roof photograph."});
- if(image.length>10500000)return send(res,413,{error:"Photo is too large. Please use an image under approximately 7 MB."});
+ if(image.length>4200000)return send(res,413,{error:"Photo is too large for the secure preview service. Choose a smaller image."});
  const url=process.env.SUPABASE_URL||"https://ptluwoeogfkqavhspdjj.supabase.co";
  const key=process.env.SUPABASE_ANON_KEY || req.body?.supabaseAnonKey;
  if(!key)return send(res,503,{error:"Supabase connection is not configured. Add SUPABASE_ANON_KEY to this Vercel project and redeploy."});
