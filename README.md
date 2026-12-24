@@ -1,29 +1,57 @@
-# MyRoofersTX — Three Roofing Feature Demonstrations
+# MyRoofersTX — AI Roofing Feature Demonstration
 
-An independent concept project demonstrating three optional homeowner-facing features that could complement the public MyRoofersTX website.
+An independent concept project with three optional homeowner-facing website upgrades. It does not replace or connect to MyRoofersTX's private database or systems.
 
-## The three pitches
+## Three features
 
-1. **Virtual Roof Remodeler** — upload a home photo, manually mark the roof outline, and preview colour/material treatments inside that selected area.
-2. **Roofing Assistant** — guided answers to common homeowner questions, with clear handoff to the official company website.
-3. **Roof Photo Assessment concept** — create a printable preliminary concern brief from a homeowner's photo selection and self-reported observations.
+1. **Virtual Roof Remodeler** — homeowner uploads a photo, marks the roof perimeter, selects a material/colour, and sends the original image plus a marked-area guide to GPT Image for a photorealistic edit.
+2. **AI Roofing Assistant** — live AI answers common roofing questions through a private server-side API.
+3. **AI Roof Photo Assessment** — live vision model examines the uploaded photo and produces a cautious preliminary report with visible observations, uncertainty and safe next steps.
 
-## Demo
+## Deployment architecture
 
-Repository: https://github.com/Josephine-Junior-dev/myrooferstxU
+- Frontend: static HTML/CSS/JavaScript.
+- Backend: Vercel Node.js serverless functions in `/api`.
+- AI provider: OpenAI API.
+- Text and photo reasoning model default: `gpt-6-luna`.
+- Roof photo editing model: `gpt-image-2.6-sunburst`.
+- The OpenAI API key is read only from a server environment variable. It is never placed in browser code or committed to GitHub.
+- Uploaded photos are sent from the browser to the serverless function and then to the AI provider for processing. This project does not save photos to a database or send leads to MyRoofersTX.
 
-Expected GitHub Pages address: https://josephine-junior-dev.github.io/myrooferstxU/
+## Required setup to activate live AI
 
-The site is a static, mobile-responsive prototype. It does not connect to MyRoofersTX systems or transmit uploaded photographs, messages or form data.
+**GitHub Pages can host the static page, but it cannot run these `/api` functions. Deploy this repository to Vercel to activate AI.**
 
-## Important capability and safety disclosures
+1. Sign in to Vercel and import `Josephine-Junior-dev/myrooferstxU`.
+2. Keep the project root as the repository root. Vercel detects the `api/*.js` serverless functions.
+3. In Vercel Project → Settings → Environment Variables, add:
+   - Name: `OPENAI_API_KEY`
+   - Value: your OpenAI API key from the OpenAI developer platform.
+   - Apply to Preview and Production as appropriate.
+4. Optionally add `OPENAI_TEXT_MODEL=gpt-6-luna` and `OPENAI_VISION_MODEL=gpt-6-luna` if you want to explicitly set the reasoning model.
+5. Redeploy after adding environment variables.
+6. Test all three functions on the Vercel domain:
+   - `/api/chat`
+   - `/api/assess`
+   - `/api/remodel`
 
-- The visualizer uses a user-drawn polygon and a colour/material overlay. It does not automatically segment the roof and is not a photorealistic AI renovation.
-- The assistant uses predefined local guidance responses. It is not connected to a live AI model.
-- The photo report records the homeowner's selected concern and details. It does not diagnose or AI-analyse the image, and it is not a professional inspection.
-- The map, CRM, lead delivery, customer database, email/SMS and appointment systems are not integrated.
-- No customer data is sent to MyRoofersTX by this demo.
+The image editing model may require API organization verification and billing access. OpenAI API usage is billed separately from a ChatGPT subscription. Image edits can cost materially more than text chat; set provider usage limits and monitor usage before sharing a public link.
 
-Before any commercial deployment, obtain MyRoofersTX's written approval, brand/content approval, and agreement on privacy, hosting, AI provider, security and integrations. A production AI photo assessment requires a validated vision model, secure processing, clear limitations and professional review.
+## API endpoints
 
-This is an independent, unauthorised concept demonstration. It does not imply affiliation with or endorsement by MyRoofersTX.
+- `POST /api/chat` — JSON: `{ "message": "..." }`
+- `POST /api/assess` — JSON: `{ "image": "data:image/jpeg;base64,...", "concern": "...", "whenSeen": "...", "details": "..." }`
+- `POST /api/remodel` — JSON: `{ "image": "data:image/jpeg;base64,...", "markup": "data:image/png;base64,...", "material": "...", "colour": "..." }`
+
+The browser downsizes photos before upload. Server-side endpoints validate input types and sizes. The API key is not exposed to the client.
+
+## Safety and product limitations
+
+- AI roof visualization is a visual concept. Image models can alter details beyond the marked roof area or misrepresent actual manufacturer colours/materials. Do not present the output as an exact construction specification or guarantee.
+- Photo assessment can only describe visible image clues. It cannot confirm hidden damage, structural safety, cause, insurance coverage or repair costs. It must not replace an in-person inspection.
+- The assistant provides general information, not legal, insurance, engineering or emergency advice.
+- This is an early demonstration backend. Before a public production launch, add persistent rate limiting/abuse protection, monitoring, privacy notice and consent, image retention/deletion policy, model/provider cost controls, company-approved content, human handoff and security review.
+- No company database, CRM, email, SMS, booking or lead-delivery integration is included.
+- Obtain MyRoofersTX's written permission and brand/content approval before integrating or presenting it as an official company service.
+
+This is an independent concept demonstration and does not imply affiliation with or endorsement by MyRoofersTX.
