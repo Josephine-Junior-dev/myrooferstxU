@@ -1,4 +1,4 @@
-const MODEL=process.env.GROQ_VISION_MODEL||"meta-llama/llama-4-scout-17b-16e-instruct";
+const MODEL=process.env.GROQ_VISION_MODEL||"qwen/qwen3.8-27b";
 function send(res,status,obj){res.setHeader("Cache-Control","no-store, max-age=0");res.setHeader("Pragma","no-cache");res.setHeader("X-Content-Type-Options","nosniff");res.status(status).json(obj)}
 module.exports=async function handler(req,res){
  if(req.method!=="POST")return send(res,405,{error:"Method not allowed"});
